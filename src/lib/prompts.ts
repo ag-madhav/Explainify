@@ -21,5 +21,5 @@ User input:
 ${userText}
 """
 
-Provide only the explanation. Do not repeat the instructions or the user input.`;
+Provide only the explanation in Markdown format (use paragraphs, bullet lists, or headings when helpful). Do not repeat the instructions or the user input.`;
 }

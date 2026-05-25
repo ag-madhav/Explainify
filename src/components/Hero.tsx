@@ -1,20 +1,12 @@
-interface HeroProps {
-  title?: string;
-  subtitle?: string;
-}
-
-export function Hero({
-  title = "Understand anything, instantly.",
-  subtitle = "Paste a topic, article, or question — we'll explain it in the style that fits you best.",
-}: HeroProps) {
+export function Hero() {
   return (
-    <section className="mx-auto max-w-2xl px-4 text-center">
-      <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
-        {title}
+    <section className="mx-auto max-w-4xl px-4 text-center sm:px-6">
+      <h1 className="animate-fade-in-up text-4xl font-bold leading-[1.15] tracking-tight text-foreground sm:text-5xl md:text-6xl">
+        Understand complex ideas{" "}
+        <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 bg-clip-text text-transparent dark:from-indigo-300 dark:via-violet-300 dark:to-purple-300">
+          instantly.
+        </span>
       </h1>
-      <p className="mt-4 text-base leading-relaxed text-zinc-400 sm:text-lg">
-        {subtitle}
-      </p>
     </section>
   );
 }

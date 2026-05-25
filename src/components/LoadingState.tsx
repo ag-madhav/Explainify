@@ -1,21 +1,28 @@
 export function LoadingState() {
   return (
     <div
-      className="mt-6 rounded-2xl border border-violet-500/20 bg-zinc-900/60 p-5 sm:p-6"
+      className="glass-panel animate-slide-up mt-6 rounded-2xl p-5 sm:p-6"
       role="status"
       aria-live="polite"
       aria-label="Generating explanation"
     >
-      <div className="mb-4 flex items-center gap-2">
-        <span className="h-2 w-2 animate-pulse rounded-full bg-violet-400" />
-        <p className="text-sm font-medium text-violet-400">
-          Generating your explanation…
+      <div className="mb-5 flex items-center gap-3">
+        <div className="relative flex h-9 w-9 items-center justify-center">
+          <span className="absolute h-9 w-9 animate-ping rounded-full bg-indigo-500/25" />
+          <span className="relative h-2.5 w-2.5 rounded-full bg-indigo-500 animate-pulse-soft dark:bg-indigo-400" />
+        </div>
+        <p className="text-sm font-medium text-indigo-600 dark:text-indigo-300">
+          Crafting your explanation…
         </p>
       </div>
+
       <div className="space-y-3">
-        <div className="h-3 w-full animate-pulse rounded bg-zinc-800" />
-        <div className="h-3 w-11/12 animate-pulse rounded bg-zinc-800" />
-        <div className="h-3 w-4/5 animate-pulse rounded bg-zinc-800" />
+        <div className="skeleton-bar h-2.5 w-full overflow-hidden rounded-full">
+          <div className="h-full w-1/3 animate-shimmer rounded-full bg-gradient-to-r from-transparent via-indigo-500/40 to-transparent dark:via-indigo-500/50" />
+        </div>
+        <div className="skeleton-bar h-2.5 w-[90%] rounded-full" />
+        <div className="skeleton-bar h-2.5 w-[75%] rounded-full" />
+        <div className="skeleton-bar h-2.5 w-[55%] rounded-full" />
       </div>
     </div>
   );

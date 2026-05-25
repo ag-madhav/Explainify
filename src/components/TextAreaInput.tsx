@@ -8,7 +8,7 @@ interface TextAreaInputProps {
 export function TextAreaInput({
   value,
   onChange,
-  placeholder = "Paste text, a concept, or ask a question…",
+  placeholder = "Paste a topic, paragraph, or question you want explained…",
   disabled = false,
 }: TextAreaInputProps) {
   return (
@@ -21,9 +21,9 @@ export function TextAreaInput({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
-        rows={8}
+        rows={5}
         disabled={disabled}
-        className="w-full resize-none rounded-2xl border border-zinc-800 bg-zinc-900/80 px-5 py-4 text-base leading-relaxed text-zinc-100 placeholder:text-zinc-500 shadow-inner transition-colors focus:border-violet-500/50 focus:outline-none focus:ring-2 focus:ring-violet-500/20 disabled:cursor-not-allowed disabled:opacity-60 sm:min-h-[220px] sm:text-lg"
+        className="w-full resize-none rounded-2xl border border-input-border bg-input px-5 py-4 text-base leading-relaxed text-foreground shadow-inner placeholder:text-muted transition-all duration-200 focus:border-indigo-500/50 focus:outline-none focus:ring-2 focus:ring-indigo-500/25 disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-[160px] sm:text-lg"
       />
     </div>
   );

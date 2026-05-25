@@ -1,5 +1,6 @@
 "use client";
 
+import { ExamplePrompts } from "@/components/ExamplePrompts";
 import { ExplanationResult } from "@/components/ExplanationResult";
 import { GenerateButton } from "@/components/GenerateButton";
 import { LoadingState } from "@/components/LoadingState";
@@ -26,10 +27,10 @@ export function ExplainForm() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4">
+    <div className="mx-auto w-full max-w-3xl px-4 sm:px-6">
       <form
         onSubmit={handleSubmit}
-        className="rounded-3xl border border-zinc-800/80 bg-zinc-900/40 p-5 shadow-2xl shadow-black/40 backdrop-blur-sm sm:p-8"
+        className="glass-panel rounded-3xl p-5 sm:p-8"
       >
         <TextAreaInput
           value={inputText}
@@ -37,12 +38,19 @@ export function ExplainForm() {
           disabled={isLoading}
         />
 
-        <div className="mt-5 flex flex-col gap-4 sm:mt-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mt-4">
+          <ExamplePrompts onSelect={setInputText} disabled={isLoading} />
+        </div>
+
+        <div className="mt-7">
           <ModeSelect
             value={mode}
             onChange={setMode}
             disabled={isLoading}
           />
+        </div>
+
+        <div className="mt-7">
           <GenerateButton
             type="submit"
             disabled={isEmpty}
@@ -52,7 +60,7 @@ export function ExplainForm() {
 
         {error && (
           <p
-            className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300"
+            className="animate-fade-in-up mt-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-700 dark:text-red-300"
             role="alert"
           >
             {error}
