@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 
 import { generateExplanation } from "@/lib/gemini";
+import { saveExplanationHistory } from "@/lib/supabase/explanations";
+import { createClient } from "@/lib/supabase/server";
 import type { ExplainMode } from "@/types/explain";
 
 interface ExplainRequestBody {
@@ -48,7 +50,28 @@ export async function POST(request: NextRequest) {
 
     const explanation = await generateExplanation(text, mode);
 
-    return NextResponse.json({ explanation });
+    let saved = false;
+
+    try {
+      const supabase = await createClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+
+      if (user) {
+        const result = await saveExplanationHistory(supabase, {
+          userId: user.id,
+          question: text,
+          response: explanation,
+          mode,
+        });
+        saved = result.saved;
+      }
+    } catch (historyError) {
+      console.error("Explanation history save skipped:", historyError);
+    }
+
+    return NextResponse.json({ explanation, saved });
   } catch (error) {
     console.error("Explain API error:", error);
 

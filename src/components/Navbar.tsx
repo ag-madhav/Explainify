@@ -1,4 +1,4 @@
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { NavbarActions } from "@/components/NavbarActions";
 
 export function Navbar() {
   return (
@@ -15,7 +15,7 @@ export function Navbar() {
         </span>
       </a>
 
-      <ThemeToggle />
+      <NavbarActions />
     </nav>
   );
 }

@@ -15,7 +15,9 @@ export type Json =
   | { [key: string]: Json | undefined }
   | Json[];
 
-/** Example profile row — matches supabase/schema.sql */
+import type { ExplainMode } from "@/types/explain";
+
+/** Profile row — matches public.profiles */
 export interface Profile {
   id: string;
   email: string | null;
@@ -23,6 +25,16 @@ export interface Profile {
   avatar_url: string | null;
   created_at: string;
   updated_at: string;
+}
+
+/** Explanation history row — matches public.explanation_history */
+export interface ExplanationHistoryRow {
+  id: string;
+  user_id: string;
+  question: string;
+  response: string;
+  mode: ExplainMode;
+  created_at: string;
 }
 
 /**
@@ -39,6 +51,20 @@ export interface Database {
           updated_at?: string;
         };
         Update: Partial<Profile>;
+      };
+      explanation_history: {
+        Row: ExplanationHistoryRow;
+        Insert: {
+          user_id: string;
+          question: string;
+          response: string;
+          mode: ExplainMode;
+          id?: string;
+          created_at?: string;
+        };
+        Update: Partial<
+          Pick<ExplanationHistoryRow, "question" | "response" | "mode">
+        >;
       };
     };
     Views: Record<string, never>;

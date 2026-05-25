@@ -15,3 +15,4 @@ export {
   signUpWithEmail,
   signOut,
 } from "@/lib/supabase/auth";
+export { saveExplanationHistory } from "@/lib/supabase/explanations";
